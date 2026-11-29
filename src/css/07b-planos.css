@@ -46,7 +46,9 @@
 }
 @media (max-width: 63.99em) {
   .planos__lista { grid-template-columns: 1fr; max-width: 480PX; margin: 0 auto; }
-  .plano--elite { order: -1; transform: none; }
+  /* empilhado: Elite, Pro e Treino por último (pedido do Ricardo, 11/2026) */
+  .plano--elite { order: -2; transform: none; }
+  .plano--pro { order: -1; }
   .plano--elite:hover { transform: translateY(-6px); }
 }
 /* celular: os três cartões compactos, pra caber quase numa tela só. Nome e preço na mesma
