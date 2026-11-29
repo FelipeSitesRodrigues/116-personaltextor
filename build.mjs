@@ -316,7 +316,7 @@ function montar(parciais) {
   const base = (cfg.dominio || '').replace(/\/$/, '')
   html = html.replace(
     '<!-- @meta-dominio -->',
-    base ? `<link rel="canonical" href="${base}/">\n  <meta property="og:url" content="${base}/">\n  <meta property="og:image" content="${base}/assets/img/og.jpg">` : '<meta property="og:image" content="/assets/img/og.jpg">',
+    base ? `<link rel="canonical" href="${base}/">\n  <meta property="og:url" content="${base}/">\n  <meta property="og:image" content="${base}/assets/img/og.jpg?v=2">` : `<meta property="og:image" content="${cfg.previa || ''}/assets/img/og.jpg?v=2">`,
   )
   return html
 }

@@ -236,19 +236,8 @@ if (quer('logo')) {
   await (await quadrado(192, 0.14)).toFile(`${RAIZ}/icon-192.png`)
   await (await quadrado(512, 0.14)).toFile(`${RAIZ}/icon-512.png`)
 
-  // imagem de compartilhamento 1200x630: fundo do hero, Ricardo à direita e a logo à esquerda
-  const fundo = await sharp(`${LIMPAS}/hero-fundo.png`).resize(1200, 630, { fit: 'cover' }).modulate({ brightness: 0.8 }).toBuffer()
-  const ric = await sharp(await limparAlfa('insumos/ricardo-recorte.png')).resize({ height: 600 }).toBuffer()
-  const mr = await sharp(ric).metadata()
-  const lg = await sharp(pilha).resize({ width: 420 }).toBuffer()
-  const ml = await sharp(lg).metadata()
-  await sharp(fundo)
-    .composite([
-      { input: ric, left: 1200 - mr.width - 60, top: 630 - mr.height },
-      { input: lg, left: 90, top: Math.round((630 - ml.height) / 2) },
-    ])
-    .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(path.join(OUT, 'og.jpg'))
+  // imagem de compartilhamento 1200x630: saiu daqui (11/2026), agora é scripts/og/render.mjs
+  // (foto nova do hero + logo + texto da oferta, renderizado em HTML)
 
   // ------------------------------------------------------------ abertura: a logo em pedaços
   // Corta o lockup empilhado em peças (asas, anilhas, punho, PERSONAL e cada letra de TEXTOR)
